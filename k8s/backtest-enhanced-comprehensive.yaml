@@ -3,46 +3,34 @@ kind: Job
 metadata:
   name: backtest-enhanced-comprehensive
   namespace: REDACTED
-  labels:
-    app: backtest-enhanced-comprehensive
-    type: backtest
-    enhanced: "true"
-    llm: "true"
-    exit-strategies: "true"
 spec:
   template:
-    metadata:
-      labels:
-        app: backtest-enhanced-comprehensive
-        type: backtest
-        enhanced: "true"
-        llm: "true"
-        exit-strategies: "true"
     spec:
       containers:
-      - name: backtest-enhanced-comprehensive
-        image: localhost:5000/REDACTED:latest
-        command: ["python", "run_enhanced_comprehensive_backtest.py"]
+      - name: backtest
+        image: REDACTED:latest
+        imagePullPolicy: Never
+        command: ["python"]
+        args:
+        - "run_enhanced_comprehensive_backtest.py"
         env:
+        - name: OLLAMA_URL
+          value: "http://ollama:11434"
         - name: DATABASE_URL
-          valueFrom:
-            secretKeyRef:
-              name: trading-secrets
-              key: database-url
-        - name: POLYGON_API_KEY
-          valueFrom:
-            secretKeyRef:
-              name: trading-secrets
-              key: polygon-api-key
-        - name: OLLAMA_BASE_URL
-          value: "http://ollama-service:11434"
+          value: "REDACTEDql://trading_user:trading_password@REDACTED:5432/trading_db"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: RABBITMQ_URL
+          value: "amqp://guest:guest@rabbitmq:5672/"
         - name: LOG_LEVEL
           value: "INFO"
         - name: BACKTEST_MODE
           value: "enhanced_comprehensive"
-        - name: LLM_EVALUATION
+        - name: USE_AI_ENHANCED_STRATEGIES
           value: "true"
-        - name: ADVANCED_EXIT_STRATEGIES
+        - name: USE_ADVANCED_EXIT_STRATEGIES
+          value: "true"
+        - name: USE_LLM_EVALUATION
           value: "true"
         resources:
           requests:
@@ -51,23 +39,5 @@ spec:
           limits:
             memory: "4Gi"
             cpu: "2000m"
-        volumeMounts:
-        - name: backtest-data
-          mountPath: /app/data
-        - name: backtest-results
-          mountPath: /app/results
-        - name: logs
-          mountPath: /app/logs
-      volumes:
-      - name: backtest-data
-        persistentVolumeClaim:
-          claimName: backtest-data-pvc
-      - name: backtest-results
-        persistentVolumeClaim:
-          claimName: backtest-results-pvc
-      - name: logs
-        emptyDir: {}
       restartPolicy: Never
-      serviceAccountName: trading-service-account
-  backoffLimit: 3
-  activeDeadlineSeconds: 7200  # 2 hours 
+  backoffLimit: 1 
