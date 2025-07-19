@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: REDACTED
-        image: REDACTED:15
+        image: localhost:5000/REDACTED:15-alpine
         ports:
         - containerPort: 5432
         env:
