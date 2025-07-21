@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: rss-feed-service
-        image: localhost:5000/rss-feed-service:latest
+        image: localhost:32000/rss-feed-service:latest
         ports:
         - containerPort: 8084
         env:
