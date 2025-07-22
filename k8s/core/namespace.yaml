@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: REDACTED
+  labels:
+    name: REDACTED
+    app: trading-platform
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: trading-secrets
+  namespace: REDACTED
+type: Opaque
+data:
+  polygon-api-key: REDACTED
+  database-url: REDACTED
+  rabbitmq-password: REDACTED
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: trading-config
+  namespace: REDACTED
+data:
+  LOG_LEVEL: "INFO"
+  ENVIRONMENT: "REDACTED"
+  REGISTRY: "localhost:32000" 

@@ -9,7 +9,7 @@ spec:
       serviceAccountName: REDACTED-sa
       containers:
       - name: db-setup
-        image: localhost:5000/REDACTED:latest
+        image: localhost:32000/REDACTED:latest
         imagePullPolicy: Always
         env:
         - name: DATABASE_URL
