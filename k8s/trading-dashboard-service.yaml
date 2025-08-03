@@ -22,7 +22,7 @@ spec:
         - containerPort: 8000
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@REDACTED-dev:5432/trading_bot"
+          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
         - name: MARKET_DATA_SERVICE_URL
           value: "http://market-data-service:8000"
         resources:

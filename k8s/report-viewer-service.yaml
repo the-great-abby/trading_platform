@@ -24,7 +24,7 @@ spec:
         - containerPort: 8084
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@REDACTED-dev:5432/trading_bot"
+          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
         resources:
           requests:
             memory: "256Mi"

@@ -21,7 +21,7 @@ spec:
         command: ["python", "run_comprehensive_options_backtest.py"]
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@REDACTED-dev:5432/trading_bot"
+          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
         - name: POLYGON_API_KEY
           valueFrom:
             secretKeyRef:

@@ -12,7 +12,7 @@ spec:
         command: ["python", "run_historical_greeks_backtest.py"]
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@REDACTED-dev:5432/trading_bot"
+          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
         - name: OLLAMA_URL
           value: "REDACTED"
         - name: OLLAMA_MODEL

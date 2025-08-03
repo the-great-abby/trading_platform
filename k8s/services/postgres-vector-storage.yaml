@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: REDACTED-vector-storage
+  namespace: REDACTED
+  labels:
+    app: REDACTED-vector-storage
+spec:
+  selector:
+    app: REDACTED-vector-storage
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: REDACTED-vector-storage
+  namespace: REDACTED
+  labels:
+    app: REDACTED-vector-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: REDACTED-vector-storage
+  template:
+    metadata:
+      labels:
+        app: REDACTED-vector-storage
+    spec:
+      containers:
+      - name: REDACTED-vector-storage
+        image: REDACTED-vector-storage:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+        - name: LLM_PROXY_URL
+          value: "http://llm-proxy:12001"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 5 
