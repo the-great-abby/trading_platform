@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Simple script to create LLM queues in RabbitMQ
+Script to create LLM queues in RabbitMQ
 """
 
 import asyncio
@@ -14,8 +14,8 @@ logger = logging.getLogger(__name__)
 async def create_llm_queues():
     """Create LLM queues in RabbitMQ"""
     try:
-        # RabbitMQ connection URL
-        rabbitmq_url = os.getenv('RABBITMQ_URL', 'amqp://guest:guest@rabbitmq:5672/')
+        # Use the correct RabbitMQ URL with trading user and vhost
+        rabbitmq_url = os.getenv('RABBITMQ_URL', 'amqp://trading:trading_pass@localhost:5672/trading_vhost')
         
         logger.info(f"Connecting to RabbitMQ at {rabbitmq_url}")
         
