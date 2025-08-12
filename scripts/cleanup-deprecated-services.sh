@@ -51,3 +51,6 @@ echo ""
 echo "🔗 All services use: REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
 
 
+
+
+

@@ -221,3 +221,4 @@ kubectl exec -n REDACTED timescaledb-7968f6845d-nflhk -- psql -U trading_user -d
 **Status**: ✅ ACTIVE
 
 
+
