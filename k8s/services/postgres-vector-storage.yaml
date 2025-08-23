@@ -33,7 +33,7 @@ spec:
     spec:
       containers:
       - name: REDACTED-vector-storage
-        image: REDACTED-vector-storage:latest
+        image: localhost:32000/REDACTED-vector-storage:latest
         imagePullPolicy: Never
         ports:
         - containerPort: 8000
@@ -41,7 +41,7 @@ spec:
         - name: DATABASE_URL
           value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
         - name: LLM_PROXY_URL
-          value: "http://llm-proxy:12001"
+          value: "http://ollama-controller-api-service.ollama-controller.svc.cluster.local:12001"
         resources:
           requests:
             memory: "256Mi"
