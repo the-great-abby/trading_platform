@@ -71,7 +71,7 @@ except RuntimeError:
 templates = Jinja2Templates(directory="templates")
 
 # Configuration
-VECTOR_STORAGE_URL = os.getenv("VECTOR_STORAGE_URL", "http://REDACTED-vector-storage:11006")
+VECTOR_STORAGE_URL = os.getenv("VECTOR_STORAGE_URL", "REDACTEDql://REDACTED:REDACTED@localhost:11151/trading")
 LLM_PROXY_URL = os.getenv("LLM_PROXY_URL", "http://ollama-local-forward.ollama-controller.svc.cluster.local:12001")
 BACKTEST_API_URL = os.getenv("BACKTEST_API_URL", "http://backtest-api:11031")
 MARKET_DATA_URL = os.getenv("MARKET_DATA_URL", "http://market-data-service:8002")
@@ -79,11 +79,11 @@ RSS_FEED_URL = os.getenv("RSS_FEED_URL", "http://rss-feed-service:11004")
 NOTIFICATION_SERVICE_URL = os.getenv("NOTIFICATION_SERVICE_URL", "http://notification-service:80")
 TRANSFORMATION_PIPELINE_URL = os.getenv("TRANSFORMATION_PIPELINE_URL", "http://data-transformation-pipeline:11135")
 ANALYSIS_SERVICE_URL = os.getenv("ANALYSIS_SERVICE_URL", "http://ai-analysis-service:11085")
-DATABASE_URL = os.getenv("DATABASE_URL", "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot")
+DATABASE_URL = os.getenv("DATABASE_URL", "REDACTEDql://REDACTED:REDACTED@localhost:11150/trading")
 
 # New dedicated vector databases
-KUBERNETES_VECTOR_DB_URL = os.getenv("KUBERNETES_VECTOR_DB_URL", "REDACTEDql://REDACTED:REDACTED@REDACTED-vector.REDACTED-infra.svc.cluster.local:5432/kubernetes_vector_db")
-FINANCIAL_VECTOR_DB_URL = os.getenv("FINANCIAL_VECTOR_DB_URL", "REDACTEDql://REDACTED:REDACTED@REDACTED-vector.REDACTED-infra.svc.cluster.local:5432/financial_vector_db")
+KUBERNETES_VECTOR_DB_URL = os.getenv("KUBERNETES_VECTOR_DB_URL", "REDACTEDql://REDACTED:REDACTED@localhost:11151/trading")
+FINANCIAL_VECTOR_DB_URL = os.getenv("FINANCIAL_VECTOR_DB_URL", "REDACTEDql://REDACTED:REDACTED@localhost:11151/trading")
 
 # Database connection
 def get_database_connection():

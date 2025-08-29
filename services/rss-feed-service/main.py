@@ -31,7 +31,7 @@ app = FastAPI(title="RSS Feed Service", version="2.0.0")
 
 # Configuration
 STRATEGY_SERVICE_URL = os.getenv("STRATEGY_SERVICE_URL", "http://strategy-service:80")
-DATABASE_URL = os.getenv("DATABASE_URL", "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot")
+DATABASE_URL = os.getenv("DATABASE_URL", "REDACTEDql://REDACTED:REDACTED@localhost:11150/trading")
 RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://trading_user:trading_pass@rabbitmq-service:5672/trading_vhost")
 
 # Initialize news data service
