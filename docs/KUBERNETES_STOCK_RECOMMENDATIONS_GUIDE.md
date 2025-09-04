@@ -365,7 +365,7 @@ env:
 - name: DATABASE_URL
   value: "REDACTEDql://trading_user:trading_pass@REDACTED:5432/trading_bot"
 - name: REDIS_URL
-  value: "redis://redis:6379"
+  value: "redis://redis.redis.svc.cluster.local:6379"
 - name: OLLAMA_URL
   value: "http://host.docker.internal:11434"
 - name: LOG_LEVEL
