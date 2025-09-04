@@ -59,3 +59,4 @@ echo "🔗 All services use: REDACTEDql://trading_user:trading_pass@timescaledb.
 
 
 
+
