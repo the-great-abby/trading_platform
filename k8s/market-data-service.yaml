@@ -23,7 +23,7 @@ spec:
         - containerPort: 8000
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+          value: "REDACTEDql://REDACTED:password@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
         - name: REDIS_URL
           value: "redis://redis.redis.svc.cluster.local:6379"
         - name: LOG_LEVEL

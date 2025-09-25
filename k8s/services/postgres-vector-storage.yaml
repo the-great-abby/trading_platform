@@ -39,7 +39,7 @@ spec:
         - containerPort: 8000
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+          value: "REDACTEDql://REDACTED:REDACTED@REDACTED-vector-external.REDACTED-infra.svc.cluster.local:5432/trading"
         - name: LLM_PROXY_URL
           value: "http://ollama-controller-api-service.ollama-controller.svc.cluster.local:12001"
         resources:

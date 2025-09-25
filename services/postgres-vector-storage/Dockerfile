@@ -21,7 +21,6 @@ COPY src /app/src
 # Copy application code
 COPY services/REDACTED-vector-storage/main.py .
 COPY services/REDACTED-vector-storage/vector_types.py .
-COPY services/REDACTED-vector-storage/models.py .
 
 # Set PYTHONPATH to include /app and /app/src
 ENV PYTHONPATH="/app:/app/src"

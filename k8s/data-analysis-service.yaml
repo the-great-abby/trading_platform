@@ -20,7 +20,7 @@ spec:
         - containerPort: 11136
         env:
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+          value: "REDACTEDql://REDACTED:password@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
         - name: TRANSFORMATION_PIPELINE_URL
           value: "http://data-transformation-pipeline:11135"
         - name: AI_ANALYSIS_URL
