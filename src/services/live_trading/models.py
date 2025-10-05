@@ -42,9 +42,43 @@ class PositionStatus(str, Enum):
 
 class StrategyType(str, Enum):
     """Strategy type enumeration."""
+    # Original strategies
     IRON_CONDOR = "IRON_CONDOR"
     BUTTERFLY_SPREAD = "BUTTERFLY_SPREAD"
     CALENDAR_SPREAD = "CALENDAR_SPREAD"
+    
+    # Volatility strategies
+    VOLATILITY_TRADING = "VOLATILITY_TRADING"
+    VOLATILITY_BREAKOUT = "VOLATILITY_BREAKOUT"
+    
+    # Market regime strategies
+    MARKET_REGIME_ADAPTIVE = "MARKET_REGIME_ADAPTIVE"
+    REGIME_SWITCHING = "REGIME_SWITCHING"
+    
+    # Elliott Wave strategies
+    ELLIOTT_WAVE_CORRECTIVE = "ELLIOTT_WAVE_CORRECTIVE"
+    ELLIOTT_WAVE_IMPULSE = "ELLIOTT_WAVE_IMPULSE"
+    
+    # Sector strategies
+    SECTOR_ROTATION = "SECTOR_ROTATION"
+    
+    # Advanced strategies
+    NEWS_ENHANCED = "NEWS_ENHANCED"
+    RSI_AI_ENHANCED = "RSI_AI_ENHANCED"
+    QUANTUM_MOMENTUM = "QUANTUM_MOMENTUM"
+    
+    # Options strategies
+    COVERED_CALL = "COVERED_CALL"
+    CASH_SECURED_PUT = "CASH_SECURED_PUT"
+    STRADDLE = "STRADDLE"
+    STRANGLE = "STRANGLE"
+    DIAGONAL_SPREAD = "DIAGONAL_SPREAD"
+    EARNINGS_STRATEGY = "EARNINGS_STRATEGY"
+    GREEKS_ENHANCED = "GREEKS_ENHANCED"
+    
+    # Advanced options
+    ENHANCED_IRON_CONDOR = "ENHANCED_IRON_CONDOR"
+    OPTIONS_WHEEL = "OPTIONS_WHEEL"
 
 
 class OptionType(str, Enum):
