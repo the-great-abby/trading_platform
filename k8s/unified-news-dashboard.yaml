@@ -29,7 +29,7 @@ spec:
         - name: REFRESH_INTERVAL
           value: "30"
         - name: DATABASE_URL
-          value: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+          value: "REDACTEDql://REDACTED:REDACTED@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
         resources:
           requests:
             memory: "256Mi"

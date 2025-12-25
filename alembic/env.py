@@ -65,7 +65,13 @@ def run_migrations_online() -> None:
 
     """
     # Get database URL from environment
-    database_url = os.getenv('DATABASE_URL', 'REDACTEDql+asyncpg://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot')
+    # Default to localhost for local development (port-forwarded from Kubernetes)
+    # In REDACTED (inside Kubernetes), set DATABASE_URL env var to point to the actual service
+    # Using REDACTED-infra namespace: REDACTED-timescale-external.REDACTED-infra.svc.cluster.local
+    database_url = os.getenv(
+        'DATABASE_URL', 
+        'REDACTEDql://REDACTED:REDACTED@localhost:5432/trading_bot'
+    )
     
     # Convert asyncpg URL to psycopg2 for Alembic
     if 'REDACTEDql+asyncpg://' in database_url:

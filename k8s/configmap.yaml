@@ -4,10 +4,10 @@ metadata:
   name: trading-config
   namespace: REDACTED
 data:
-  # Database URLs
-  DATABASE_URL_WRITE: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
-  DATABASE_URL_READ: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
-  DATABASE_URL_TIMESERIES: "REDACTEDql://trading_user:trading_pass@timescaledb.REDACTED.svc.cluster.local:5432/trading_bot"
+  # Database URLs - Using REDACTED-infra namespace
+  DATABASE_URL_WRITE: "REDACTEDql://REDACTED:password@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
+  DATABASE_URL_READ: "REDACTEDql://REDACTED:password@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
+  DATABASE_URL_TIMESERIES: "REDACTEDql://REDACTED:password@REDACTED-timescale-external.REDACTED-infra.svc.cluster.local:5432/trading_bot"
   
   # Event Store
   EVENT_STORE_URL: "eventstore:2113"
