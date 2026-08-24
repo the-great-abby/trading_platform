@@ -124,7 +124,7 @@ services-start: ## Start all essential services
 	kubectl scale deployment trading-service --replicas=1 -n REDACTED
 	# kubectl scale deployment trading-engine --replicas=1 -n REDACTED  # DEPRECATED: 2025-10-07
 	kubectl scale deployment order-service --replicas=1 -n REDACTED
-	kubectl scale deployment risk-service --replicas=1 -n REDACTED
+	# kubectl scale deployment risk-service --replicas=1 -n REDACTED  # RETIRED: 2026-08-24, superseded by risk-management-service
 	@echo "Phase 4: Analytics & Workers..."
 	kubectl scale deployment analytics-service --replicas=1 -n REDACTED
 	kubectl scale deployment ai-analysis-service --replicas=1 -n REDACTED
@@ -171,8 +171,8 @@ services-start-dashboards: ## Start dashboard services
 	@echo "$(GREEN)📊 Starting Dashboard Services...$(NC)"
 	kubectl scale deployment unified-analytics-dashboard --replicas=1 -n REDACTED
 	kubectl scale deployment unified-trading-dashboard --replicas=1 -n REDACTED
-	kubectl scale deployment performance-dashboard --replicas=1 -n REDACTED
-	kubectl scale deployment data-pipeline-dashboard --replicas=1 -n REDACTED
+	# kubectl scale deployment performance-dashboard --replicas=1 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
+	# kubectl scale deployment data-pipeline-dashboard --replicas=1 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
 	@echo "✅ Dashboard services started!"
 
 services-start-trading: ## Start trading services
@@ -180,7 +180,7 @@ services-start-trading: ## Start trading services
 	kubectl scale deployment trading-service --replicas=1 -n REDACTED
 	# kubectl scale deployment trading-engine --replicas=1 -n REDACTED  # DEPRECATED: 2025-10-07
 	kubectl scale deployment order-service --replicas=1 -n REDACTED
-	kubectl scale deployment risk-service --replicas=1 -n REDACTED
+	# kubectl scale deployment risk-service --replicas=1 -n REDACTED  # RETIRED: 2026-08-24, superseded by risk-management-service
 	kubectl scale deployment strategy-service --replicas=1 -n REDACTED
 	kubectl scale deployment signal-management-service --replicas=1 -n REDACTED
 	@echo "✅ Trading services started!"
@@ -235,8 +235,8 @@ services-consolidate: ## Start consolidation process
 
 services-consolidate-dashboards: ## Consolidate dashboard services
 	@echo "Consolidating dashboard services..."
-	kubectl scale deployment performance-dashboard --replicas=0 -n REDACTED
-	kubectl scale deployment data-pipeline-dashboard --replicas=0 -n REDACTED
+	# kubectl scale deployment performance-dashboard --replicas=0 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
+	# kubectl scale deployment data-pipeline-dashboard --replicas=0 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
 	@echo "Dashboard services consolidated to unified-analytics-dashboard and unified-trading-dashboard"
 
 services-consolidate-analytics: ## Consolidate analytics services
@@ -249,7 +249,9 @@ services-consolidate-trading: ## Consolidate trading services
 	@echo "Consolidating trading services..."
 	kubectl scale deployment signal-management-service --replicas=0 -n REDACTED
 	kubectl scale deployment strategy-service --replicas=0 -n REDACTED
-	@echo "Trading services consolidated to core trading-service, order-service, risk-service"
+	# kubectl scale deployment performance-dashboard --replicas=0 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
+	# kubectl scale deployment data-pipeline-dashboard --replicas=0 -n REDACTED  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
+	@echo "Trading services consolidated to core trading-service, order-service"
 
 services-consolidate-high-resource: ## Scale down high-resource services
 	@echo "Scaling down high-resource services..."
@@ -293,7 +295,7 @@ services-core-status: ## Show core services status
 	kubectl get pods -n REDACTED -l app=trading-service
 	# kubectl get pods -n REDACTED -l app=trading-engine  # DEPRECATED: 2025-10-07
 	kubectl get pods -n REDACTED -l app=order-service
-	kubectl get pods -n REDACTED -l app=risk-service
+	# kubectl get pods -n REDACTED -l app=risk-service  # RETIRED: 2026-08-24, superseded by risk-management-service
 	@echo ""
 	@echo "Analytics:"
 	kubectl get pods -n REDACTED -l app=analytics-service

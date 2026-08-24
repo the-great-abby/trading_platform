@@ -95,8 +95,8 @@ port-start-dashboards: ## Start dashboard port forwards
 	kubectl port-forward -n REDACTED service/unified-analytics-dashboard 11114:8000 &
 	@echo "Starting unified trading dashboard..."
 	kubectl port-forward -n REDACTED service/unified-trading-dashboard 11115:8000 &
-	@echo "Starting performance dashboard..."
-	kubectl port-forward -n REDACTED service/performance-dashboard 11116:8000 &
+	# @echo "Starting performance dashboard..."  # RETIRED: 2026-08-24, superseded by unified-analytics-dashboard
+	# kubectl port-forward -n REDACTED service/performance-dashboard 11116:8000 &  # RETIRED: 2026-08-24
 	@echo "✅ Dashboard port forwards started!"
 
 port-start-analytics: ## Start analytics port forwards

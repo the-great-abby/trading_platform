@@ -90,20 +90,6 @@ services:
     networks:
       - trading-network
 
-  # Risk Management Service (Command Side)
-  risk-service:
-    build: ./services/risk-service
-    environment:
-      - DATABASE_URL=REDACTEDql://REDACTED:password@write-db:5432/trading_write
-      - EVENT_STORE_URL=eventstore:2113
-      - KAFKA_BROKERS=kafka:9092
-    depends_on:
-      - write-db
-      - eventstore
-      - kafka
-    networks:
-      - trading-network
-
   # Strategy Service (Command Side)
   strategy-service:
     build: ./services/strategy-service

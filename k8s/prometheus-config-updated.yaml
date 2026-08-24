@@ -77,11 +77,4 @@ data:
               - 'order-service:80'
         metrics_path: '/metrics'
         scrape_interval: 30s
-      
-      # Risk service (if it has metrics)
-      - job_name: 'risk-service'
-        static_configs:
-          - targets:
-              - 'risk-service:80'
-        metrics_path: '/metrics'
-        scrape_interval: 30s 
+ 

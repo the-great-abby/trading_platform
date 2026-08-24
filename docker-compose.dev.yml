@@ -108,35 +108,6 @@ services:
       - trading-network
     command: ["python", "services/market-data-service/main.py"]
 
-  risk-service:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-    container_name: risk-service
-    volumes:
-      - .:/app
-      - ./data:/app/data
-      - ./logs:/app/logs
-    expose:
-      - "8003"  # Internal port only
-    environment:
-      - ENVIRONMENT=development
-      - LOG_LEVEL=DEBUG
-      - DATABASE_URL=REDACTEDql://trading_user:trading_pass@REDACTED-dev:5432/trading_bot
-      - REDIS_URL=redis://redis.redis.svc.cluster.local:6379
-      - RABBITMQ_URL=amqp://trading_user:trading_pass@rabbitmq-dev:5672/trading_vhost
-      - KAFKA_BOOTSTRAP_SERVERS=REDACTED
-      - EVENTSTORE_URL=esdb://eventstore-dev:2113
-    depends_on:
-      - REDACTED-dev
-      - redis-dev
-      - rabbitmq-dev
-      - kafka-dev
-      - eventstore-dev
-    networks:
-      - trading-network
-    command: ["python", "services/risk-service/main.py"]
-
   portfolio-service:
     build:
       context: .

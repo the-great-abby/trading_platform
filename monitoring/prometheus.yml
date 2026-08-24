@@ -54,7 +54,6 @@ scrape_configs:
           - 'trading-service:80'
           - 'market-data-service:80'
           - 'portfolio-service:80'
-          - 'risk-service:80'
           - 'strategy-service:80'
           - 'order-service:80'
           - 'analytics-service:80'

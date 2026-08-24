@@ -46,13 +46,6 @@ services:
       context: ./services/portfolio-service
       dockerfile: Dockerfile
 
-  # Risk Management Service
-  risk-service:
-    image: host.docker.internal:5000/trading-bot-risk-service:latest
-    build:
-      context: ./services/risk-service
-      dockerfile: Dockerfile
-
   # Strategy Service
   strategy-service:
     image: host.docker.internal:5000/trading-bot-strategy-service:latest
