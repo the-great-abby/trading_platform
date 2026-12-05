@@ -1,0 +1,23 @@
+# Gitleaks configuration.
+#
+# The default rules stay on. One allowlist, for the Grafana default login that
+# appears in the setup docs and the dashboard import script — it is a documented
+# default, not a credential. Everything else is a finding.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Grafana's documented default admin login in setup docs and scripts"
+regexTarget = "match"
+regexes = ['''admin:admin''', '''Basic YWRtaW46YWRtaW4=''']
+paths = [
+  '''docs/GRAFANA_EXPORT_GUIDE\.md''',
+  '''scripts/import-grafana-dashboards\.sh''',
+  '''rules/always_applied_workspace_rules\.md''',
+  '''\.cursor/rules/grafana-configmap-consolidation\.mdc''',
+]
+
+[[allowlists]]
+description = "Documented placeholder tokens in API examples (YOUR_API_KEY, your-api-key-here)"
+regexTarget = "secret"
+regexes = ['''(?i)^(your[_-][a-z_-]+)$''']
