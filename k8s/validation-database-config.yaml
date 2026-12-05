@@ -8,16 +8,16 @@ metadata:
     component: database
 type: Opaque
 stringData:
-  host: "REDACTED.external-namespace.svc.cluster.local"
-  port: "5432"
-  database: "REDACTED"
-  username: "REDACTED"
-  password: "REDACTED"
-  ssl_mode: "require"
-  connection_pool_size: "10"
-  max_overflow: "20"
-  pool_timeout: "30"
-  pool_recycle: "3600"
+  host: REPLACE_ME
+  port: REPLACE_ME
+  database: REPLACE_ME
+  username: REPLACE_ME
+  password: REPLACE_ME
+  ssl_mode: REPLACE_ME
+  connection_pool_size: REPLACE_ME
+  max_overflow: REPLACE_ME
+  pool_timeout: REPLACE_ME
+  pool_recycle: REPLACE_ME
 ---
 apiVersion: v1
 kind: ConfigMap

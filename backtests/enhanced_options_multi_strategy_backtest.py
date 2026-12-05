@@ -30,7 +30,7 @@ import pandas as pd
 sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 
 # Set Polygon API key from Kubernetes secret
-POLYGON_API_KEY = "REDACTED"
+POLYGON_API_KEY = os.getenv("POLYGON_API_KEY", "")
 os.environ['POLYGON_API_KEY'] = POLYGON_API_KEY
 
 # Set required database URL for market data manager (use same as focused backtest)

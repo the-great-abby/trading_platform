@@ -383,11 +383,11 @@ metadata:
 type: Opaque
 data:
   # PostgreSQL credentials (base64 encoded)
-  REDACTED.user: REDACTED
-  REDACTED.password: REDACTED  # risk_password
+  REDACTED.user: UkVQTEFDRV9NRQ==
+  REDACTED.password: UkVQTEFDRV9NRQ==
   
   # Redis password (base64 encoded, optional)
-  redis.password: ""REDACTED
+  redis.password: UkVQTEFDRV9NRQ==
 
 ---
 # NetworkPolicy for Database Services

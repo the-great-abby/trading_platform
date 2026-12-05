@@ -738,7 +738,7 @@ class LiveDataOptionsPaperTradingEngine:
             return None
             
         try:
-            api_key = 'REDACTED'
+            api_key = os.getenv("POLYGON_API_KEY", "")
             url = f'https://api.polygon.io/v2/snapshot/locale/us/markets/stocks/tickers/{symbol}'
             params = {'apiKey': api_key}
             

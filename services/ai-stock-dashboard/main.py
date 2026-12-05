@@ -64,7 +64,7 @@ def generate_vapid_keys():
     # This is a properly formatted key that works with the Push API
     return (
         "REDACTED",
-        "REDACTED"
+        "REPLACE_ME"
     )
 
 # Generate VAPID keys

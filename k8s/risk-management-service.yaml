@@ -272,15 +272,15 @@ metadata:
 type: Opaque
 data:
   # Database credentials (base64 encoded)
-  db.user: REDACTED
-  db.password: REDACTED  # risk_password
+  db.user: UkVQTEFDRV9NRQ==
+  db.password: UkVQTEFDRV9NRQ==
   
   # Redis password (base64 encoded, optional)
-  redis.password: ""REDACTED
+  redis.password: UkVQTEFDRV9NRQ==
   
   # External API keys (base64 encoded, optional)
-  polygon.api_key: ""  # Add your Polygon API key
-  alpha_vantage.api_key: ""  # Add your Alpha Vantage API key
+  polygon.api_key: UkVQTEFDRV9NRQ==
+  alpha_vantage.api_key: UkVQTEFDRV9NRQ==
 
 ---
 # HorizontalPodAutoscaler for Risk Management Service

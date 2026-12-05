@@ -13,9 +13,9 @@ metadata:
   namespace: REDACTED
 type: Opaque
 data:
-  polygon-api-key: REDACTED
-  database-url: REDACTED
-  rabbitmq-password: REDACTED
+  polygon-api-key: UkVQTEFDRV9NRQ==
+  database-url: UkVQTEFDRV9NRQ==
+  rabbitmq-password: UkVQTEFDRV9NRQ==
 ---
 apiVersion: v1
 kind: ConfigMap
